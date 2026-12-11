@@ -1,505 +1,382 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AIビジネスサポート宮崎｜運輸・警備会社専門 AIエージェントコンサルタント</title>
-  <meta name="description" content="運輸・警備会社の日報→給与計算→請求書→売上集計を一気通貫で自動化。元現場責任者のAIエージェントコンサルタント 榎木茂｜宮崎・都城">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --brand: #1e7a4a;
-      --brand2: #4fae7a;
-      --light: #e8f5ee;
-      --dark: #1a1a2e;
-      --gray: #f5f5f7;
-      --text: #333;
-      --text2: #666;
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: 'Noto Sans JP', sans-serif; color: var(--text); line-height: 1.8; }
-
-    /* ナビ */
-    nav {
-      position: sticky; top: 0; z-index: 100;
-      background: rgba(255,255,255,0.95); backdrop-filter: blur(10px);
-      border-bottom: 2px solid var(--brand);
-      padding: 0 5%; display: flex; align-items: center; justify-content: space-between; height: 64px;
-    }
-    .nav-logo { font-weight: 900; font-size: 15px; color: var(--brand); }
-    .nav-links { display: flex; gap: 28px; }
-    .nav-links a { text-decoration: none; color: var(--text2); font-size: 14px; font-weight: 500; transition: color .2s; }
-    .nav-links a:hover { color: var(--brand); }
-    .nav-cta {
-      background: var(--brand); color: #fff; padding: 10px 22px; border-radius: 999px;
-      text-decoration: none; font-size: 14px; font-weight: 700; transition: opacity .2s;
-    }
-    .nav-cta:hover { opacity: .85; }
-
-    /* ヒーロー */
-    .hero {
-      background: linear-gradient(135deg, #04150c 0%, #0e3322 50%, #1e7a4a 100%);
-      color: #fff; padding: 100px 5% 80px; text-align: center; position: relative; overflow: hidden;
-    }
-    .hero::before {
-      content: ''; position: absolute; inset: 0;
-      background: radial-gradient(ellipse at 70% 30%, rgba(100,255,180,.15), transparent 60%);
-    }
-    .hero-eyebrow {
-      display: inline-block; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.3);
-      border-radius: 999px; padding: 6px 20px; font-size: 13px; font-weight: 700;
-      letter-spacing: .1em; margin-bottom: 28px;
-    }
-    .hero h1 { font-size: clamp(28px, 6vw, 52px); font-weight: 900; line-height: 1.3; margin-bottom: 12px; }
-    .hero h1 span { color: #b8f0d4; }
-    .hero-sub { font-size: clamp(16px, 2.5vw, 20px); color: rgba(255,255,255,.8); margin-bottom: 40px; }
-    .hero-badges { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 48px; }
-    .hero-badge {
-      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25);
-      border-radius: 8px; padding: 8px 18px; font-size: 14px; font-weight: 700;
-    }
-    .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
-    .btn-primary {
-      background: #fff; color: var(--brand); padding: 16px 40px; border-radius: 999px;
-      font-size: 16px; font-weight: 900; text-decoration: none; transition: transform .2s, box-shadow .2s;
-      box-shadow: 0 8px 30px rgba(0,0,0,.3);
-    }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,0,0,.4); }
-    .btn-secondary {
-      border: 2px solid rgba(255,255,255,.5); color: #fff; padding: 14px 32px; border-radius: 999px;
-      font-size: 15px; font-weight: 700; text-decoration: none; transition: background .2s;
-    }
-    .btn-secondary:hover { background: rgba(255,255,255,.1); }
-
-    /* 課題セクション */
-    .pain { background: var(--gray); padding: 80px 5%; }
-    .section-label {
-      text-align: center; font-size: 13px; font-weight: 700; color: var(--brand);
-      letter-spacing: .15em; text-transform: uppercase; margin-bottom: 12px;
-    }
-    .section-title { text-align: center; font-size: clamp(22px, 4vw, 34px); font-weight: 900; margin-bottom: 16px; }
-    .section-title span { color: var(--brand); }
-    .section-desc { text-align: center; color: var(--text2); font-size: 16px; margin-bottom: 48px; }
-    .pain-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; max-width: 900px; margin: 0 auto; }
-    .pain-card {
-      background: #fff; border-radius: 14px; padding: 28px; border-left: 4px solid var(--brand);
-      box-shadow: 0 4px 20px rgba(30,122,74,.08);
-    }
-    .pain-card .icon { font-size: 28px; margin-bottom: 12px; }
-    .pain-card p { font-size: 15px; font-weight: 700; color: var(--dark); }
-
-    /* 解決策：4フェーズ */
-    .solution { padding: 80px 5%; }
-    .phase-flow {
-      display: flex; gap: 0; max-width: 960px; margin: 0 auto 48px; flex-wrap: wrap; justify-content: center;
-    }
-    .phase-item {
-      flex: 1; min-width: 200px; background: var(--light); border-radius: 14px;
-      padding: 28px 20px; text-align: center; position: relative;
-    }
-    .phase-item:not(:last-child)::after {
-      content: '→'; position: absolute; right: -18px; top: 50%; transform: translateY(-50%);
-      font-size: 24px; color: var(--brand); font-weight: 900; z-index: 1;
-    }
-    .phase-num {
-      display: inline-block; background: var(--brand); color: #fff;
-      border-radius: 999px; padding: 4px 14px; font-size: 12px; font-weight: 700; margin-bottom: 10px;
-    }
-    .phase-title { font-size: 15px; font-weight: 900; color: var(--dark); margin-bottom: 8px; }
-    .phase-desc { font-size: 13px; color: var(--text2); }
-    .solution-note {
-      text-align: center; background: var(--brand); color: #fff; border-radius: 14px;
-      padding: 28px; max-width: 700px; margin: 0 auto; font-size: 17px; font-weight: 700;
-    }
-
-    /* 強み */
-    .strength { background: var(--dark); color: #fff; padding: 80px 5%; }
-    .strength .section-title { color: #fff; }
-    .strength .section-label { color: #b8f0d4; }
-    .strength .section-desc { color: rgba(255,255,255,.6); }
-    .strength-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; max-width: 900px; margin: 0 auto; }
-    .strength-card {
-      background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1);
-      border-radius: 16px; padding: 32px 28px;
-    }
-    .strength-card .num { font-size: 42px; font-weight: 900; color: var(--brand2); margin-bottom: 12px; }
-    .strength-card h3 { font-size: 18px; font-weight: 900; color: #fff; margin-bottom: 12px; }
-    .strength-card p { font-size: 14px; color: rgba(255,255,255,.7); line-height: 1.8; }
-
-    /* 料金 */
-    .pricing { padding: 80px 5%; background: var(--gray); }
-    .pricing-tabs { display: flex; gap: 16px; justify-content: center; margin-bottom: 40px; flex-wrap: wrap; }
-    .pricing-tab-label { font-size: 13px; font-weight: 700; color: var(--brand); margin-bottom: 20px; text-align: center; letter-spacing: .1em; }
-    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; max-width: 860px; margin: 0 auto 48px; }
-    .pricing-card {
-      background: #fff; border-radius: 16px; padding: 32px 24px; box-shadow: 0 4px 20px rgba(0,0,0,.06);
-      border: 2px solid transparent; transition: border-color .2s, transform .2s;
-    }
-    .pricing-card:hover { border-color: var(--brand); transform: translateY(-4px); }
-    .pricing-card.featured { border-color: var(--brand); position: relative; }
-    .pricing-card.featured::before {
-      content: 'おすすめ'; position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
-      background: var(--brand); color: #fff; font-size: 12px; font-weight: 700;
-      padding: 4px 16px; border-radius: 999px;
-    }
-    .plan-name { font-size: 18px; font-weight: 900; color: var(--brand); margin-bottom: 6px; }
-    .plan-phase { font-size: 12px; color: var(--text2); margin-bottom: 16px; }
-    .plan-price { font-size: 13px; color: var(--text2); margin-bottom: 4px; }
-    .plan-price strong { font-size: 28px; font-weight: 900; color: var(--dark); }
-    .plan-price2 { font-size: 13px; color: var(--text2); margin-bottom: 20px; }
-    .plan-price2 strong { font-size: 22px; font-weight: 900; color: var(--dark); }
-    .plan-features { list-style: none; }
-    .plan-features li { font-size: 14px; padding: 6px 0; border-bottom: 1px solid #f0f0f0; color: var(--text); }
-    .plan-features li::before { content: '✓ '; color: var(--brand); font-weight: 700; }
-    .plan-features li.disabled { color: #ccc; }
-    .plan-features li.disabled::before { content: '－ '; color: #ddd; }
-    .support-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; max-width: 860px; margin: 0 auto; }
-    .support-card {
-      background: #fff; border-radius: 14px; padding: 24px; box-shadow: 0 2px 12px rgba(0,0,0,.06);
-    }
-    .support-name { font-size: 15px; font-weight: 700; color: var(--dark); margin-bottom: 8px; }
-    .support-desc { font-size: 13px; color: var(--text2); margin-bottom: 12px; }
-    .support-price { font-size: 20px; font-weight: 900; color: var(--brand); }
-
-    /* プロフィール */
-    .profile { padding: 80px 5%; }
-    .profile-inner {
-      max-width: 860px; margin: 0 auto; display: grid;
-      grid-template-columns: 1fr 2fr; gap: 48px; align-items: start;
-    }
-    .profile-img-box {
-      background: var(--light); border-radius: 20px; aspect-ratio: 1;
-      overflow: hidden;
-    }
-    .profile-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .profile-name { font-size: 28px; font-weight: 900; color: var(--dark); margin-bottom: 6px; }
-    .profile-title { font-size: 15px; color: var(--brand); font-weight: 700; margin-bottom: 20px; }
-    .profile-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
-    .profile-tag {
-      background: var(--light); border-radius: 6px; padding: 4px 12px;
-      font-size: 12px; font-weight: 700; color: var(--brand);
-    }
-    .profile-text { font-size: 15px; color: var(--text); line-height: 1.9; }
-
-    /* 導入フロー */
-    .flow { background: var(--gray); padding: 80px 5%; }
-    .flow-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; max-width: 900px; margin: 0 auto; }
-    .flow-step { text-align: center; }
-    .flow-num {
-      width: 52px; height: 52px; background: var(--brand); color: #fff; border-radius: 50%;
-      font-size: 20px; font-weight: 900; display: flex; align-items: center; justify-content: center;
-      margin: 0 auto 12px;
-    }
-    .flow-title { font-size: 15px; font-weight: 700; color: var(--dark); margin-bottom: 6px; }
-    .flow-desc { font-size: 13px; color: var(--text2); }
-
-    /* CTA */
-    .cta {
-      background: linear-gradient(135deg, #1e7a4a, #0e3322);
-      color: #fff; padding: 80px 5%; text-align: center;
-    }
-    .cta h2 { font-size: clamp(22px, 4vw, 36px); font-weight: 900; margin-bottom: 12px; }
-    .cta p { font-size: 16px; color: rgba(255,255,255,.8); margin-bottom: 40px; }
-    .cta-contact { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-bottom: 32px; }
-    .cta-item { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-    .cta-item .label { font-size: 12px; color: rgba(255,255,255,.6); }
-    .cta-item .value { font-size: 18px; font-weight: 700; color: #fff; }
-
-    /* フッター */
-    footer {
-      background: var(--dark); color: rgba(255,255,255,.5); text-align: center;
-      padding: 24px 5%; font-size: 13px;
-    }
-
-    /* レスポンシブ */
-    @media (max-width: 640px) {
-      .nav-links { display: none; }
-      .phase-item:not(:last-child)::after { display: none; }
-      .profile-inner { grid-template-columns: 1fr; }
-      .profile-img-box { max-width: 160px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIビジネスサポート宮崎｜宮崎の警備・運輸会社の日報・集計・請求をAIで自動化</title>
+<meta name="description" content="宮崎・都城の中小企業（警備・運輸）向けAI導入支援。元運行管理者・元施設警備のコンサルタントが、日報作成・勤務時間集計・給与計算・請求書作成を自動化し、現場に定着するまで伴走します。初回30分相談無料。">
+<style>
+  :root{
+    --navy:#16324f; --navy2:#1f4e79; --yellow:#f5c542; --yellow-d:#e0aa1e;
+    --bg:#ffffff; --bg-soft:#f4f7fa; --text:#222; --muted:#5a6a78; --line:#dde5ec;
+    --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;color:var(--text);line-height:1.8;background:var(--bg)}
+  img{max-width:100%}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  section{padding:72px 0}
+  .soft{background:var(--bg-soft)}
+  h2{font-size:clamp(24px,4vw,34px);line-height:1.4;color:var(--navy);margin-bottom:14px}
+  h2 .hl{background:linear-gradient(transparent 62%,var(--yellow) 62%)}
+  .sec-label{font-size:13px;letter-spacing:.25em;color:var(--yellow-d);font-weight:700;margin-bottom:8px}
+  .sec-lead{color:var(--muted);margin-bottom:36px;max-width:760px}
+  /* header */
+  header{position:sticky;top:0;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);z-index:50}
+  .header-in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;max-width:1080px;margin:0 auto}
+  .logo{font-weight:800;color:var(--navy);font-size:17px;line-height:1.3}
+  .logo small{display:block;font-size:11px;color:var(--muted);font-weight:600}
+  nav{display:flex;gap:18px;font-size:14px}
+  nav a{color:var(--text);text-decoration:none}
+  nav a:hover{color:var(--navy2)}
+  @media(max-width:760px){nav{display:none}}
+  /* buttons */
+  .btn{display:inline-block;padding:14px 28px;border-radius:999px;font-weight:700;text-decoration:none;font-size:16px;line-height:1.4;text-align:center}
+  .btn-main{background:var(--yellow);color:var(--navy);box-shadow:0 4px 14px rgba(224,170,30,.35)}
+  .btn-main:hover{background:var(--yellow-d)}
+  .btn-sub{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+  .btn-head{padding:9px 18px;font-size:14px}
+  /* hero */
+  .hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding:84px 0 76px}
+  .hero .badge{display:inline-block;background:rgba(245,197,66,.18);border:1px solid var(--yellow);color:var(--yellow);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:700;margin-bottom:18px}
+  .hero h1{font-size:clamp(27px,5vw,42px);line-height:1.45;margin-bottom:18px}
+  .hero h1 .yl{color:var(--yellow)}
+  .hero p{font-size:clamp(15px,2.4vw,18px);color:#e8eef4;max-width:760px;margin-bottom:14px}
+  .hero .trust{font-size:14px;color:#c9d6e2;margin-bottom:30px}
+  .hero .cta-row{display:flex;gap:14px;flex-wrap:wrap}
+  .hero .cta-note{font-size:13px;color:#c9d6e2;margin-top:12px}
+  /* cards */
+  .grid{display:grid;gap:20px}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  .grid-2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:760px){.grid-3,.grid-2{grid-template-columns:1fr}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .card h3{color:var(--navy);font-size:18px;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:15px}
+  .prob{background:#fff;border-left:6px solid var(--yellow);border-radius:8px;padding:18px 20px;font-weight:600;box-shadow:0 2px 8px rgba(22,50,79,.06)}
+  /* numbers */
+  .num-band{background:var(--navy);color:#fff;border-radius:var(--radius);padding:34px 26px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+  @media(max-width:760px){.num-band{grid-template-columns:repeat(2,1fr)}}
+  .num-band .n{font-size:clamp(26px,4vw,38px);font-weight:800;color:var(--yellow);line-height:1.2}
+  .num-band .l{font-size:13px;color:#dbe5ee;margin-top:4px}
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  @media(max-width:760px){.steps{grid-template-columns:1fr}}
+  .step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .step .s{font-size:12px;font-weight:800;letter-spacing:.15em;color:var(--yellow-d)}
+  .step h3{color:var(--navy);font-size:17px;margin:6px 0}
+  .step p{color:var(--muted);font-size:14px}
+  /* pricing */
+  .price-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  .price-card.pop{border:2px solid var(--yellow)}
+  .price-card h3{color:var(--navy);font-size:20px}
+  .price-card .amt{font-size:24px;font-weight:800;color:var(--navy);margin:8px 0}
+  .price-card ul{list-style:none;margin-top:10px}
+  .price-card li{padding:5px 0;border-bottom:1px dashed var(--line);font-size:15px}
+  .price-card li.off{color:#b3bec8;text-decoration:line-through}
+  .price-note{font-size:13px;color:var(--muted);margin-top:14px}
+  /* profile */
+  .profile{display:grid;grid-template-columns:220px 1fr;gap:28px;align-items:start}
+  @media(max-width:760px){.profile{grid-template-columns:1fr}}
+  .profile img{border-radius:var(--radius);width:100%}
+  .tags span{display:inline-block;background:var(--bg-soft);border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:13px;margin:0 6px 6px 0}
+  /* flow / faq */
+  .flow{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:760px){.flow{grid-template-columns:1fr}}
+  .flow .f{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .flow .n{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;align-items:center;justify-content:center;font-weight:800;margin-bottom:8px}
+  details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-bottom:12px}
+  summary{font-weight:700;color:var(--navy);cursor:pointer}
+  details p{margin-top:8px;color:var(--muted);font-size:15px}
+  /* sns */
+  .sns-card{text-align:center}
+  .sns-card a{color:var(--navy2);font-weight:700;text-decoration:none}
+  /* contact */
+  .contact-box{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;border-radius:var(--radius);padding:44px 30px;text-align:center}
+  .contact-box h2{color:#fff}
+  .contact-box p{color:#dbe5ee;margin-bottom:24px}
+  /* footer */
+  footer{padding:36px 0 110px;color:var(--muted);font-size:13px;text-align:center}
+  /* fixed CTA (mobile) */
+  .fixed-cta{display:none}
+  @media(max-width:760px){
+    .fixed-cta{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:10px}
+    .fixed-cta a{flex:1}
+  }
+</style>
 </head>
 <body>
 
-<!-- ナビ -->
-<nav>
-  <div class="nav-logo">AIビジネスサポート宮崎</div>
-  <div class="nav-links">
-    <a href="#pain">課題</a>
-    <a href="#solution">自動化の流れ</a>
-    <a href="#pricing">料金</a>
-    <a href="#profile">プロフィール</a>
+<header>
+  <div class="header-in">
+    <div class="logo">AIビジネスサポート宮崎<small>生成AI研修講師・AIエージェントコンサルタント</small></div>
+    <nav>
+      <a href="#problem">お悩み</a>
+      <a href="#solution">解決方法</a>
+      <a href="#results">発信・実績</a>
+      <a href="#pricing">料金</a>
+      <a href="#faq">よくある質問</a>
+      <a href="instagram-daiko.html">Instagram運用代行</a>
+    </nav>
+    <a class="btn btn-main btn-head" href="#contact">無料相談</a>
   </div>
-  <a href="#cta" class="nav-cta">無料相談する</a>
-</nav>
+</header>
 
-<!-- ヒーロー -->
-<section class="hero">
-  <div class="hero-eyebrow">運輸・警備会社専門　AIエージェントコンサルタント</div>
-  <h1>その日報、<span>まだ手書きですか？</span></h1>
-  <p class="hero-sub">日報 → 給与計算 → 請求書 → 売上集計　すべて自動化します</p>
-  <div class="hero-badges">
-    <span class="hero-badge">元運輸会社 運行管理者</span>
-    <span class="hero-badge">元警備会社 施設警備</span>
-    <span class="hero-badge">宮崎・都城 地元密着</span>
-    <span class="hero-badge">初回相談 無料</span>
+<!-- ============ HERO（修正の中心） ============ -->
+<div class="hero">
+  <div class="wrap">
+    <span class="badge">宮崎・都城｜警備・運輸会社専門</span>
+    <h1>宮崎の警備・運輸会社の<br>「日報・集計・請求」を<span class="yl">AIで自動化</span>します</h1>
+    <p>元運行管理者・元施設警備のコンサルタントが、現場を知っているからこそできる改善を提案。作って終わりではなく、現場に定着するまで伴走します。</p>
+    <p class="trust">元運輸会社 運行管理者／元警備会社 施設警備／地元密着／初回相談 無料</p>
+    <div class="cta-row">
+      <a class="btn btn-main" href="#contact">30分無料相談はこちら</a>
+      <a class="btn btn-sub" href="#pricing">料金プランを見る</a>
+    </div>
+    <p class="cta-note">無理にAI導入をおすすめすることはありません。御社の状況に合わせて一緒に考えます。</p>
   </div>
-  <div class="hero-btns">
-    <a href="#cta" class="btn-primary">無料相談（30分）を予約する</a>
-    <a href="#solution" class="btn-secondary">自動化の流れを見る</a>
-  </div>
-</section>
+</div>
 
-<!-- 課題 -->
-<section class="pain" id="pain">
-  <div class="section-label">PROBLEM</div>
-  <h2 class="section-title">こんな<span>課題</span>、抱えていませんか？</h2>
-  <p class="section-desc">運輸・警備会社でよく聞かれるお悩みです</p>
-  <div class="pain-grid">
-    <div class="pain-card">
-      <div class="icon">📋</div>
-      <p>毎日の日報集計に1〜2時間かかっている</p>
-    </div>
-    <div class="pain-card">
-      <div class="icon">💴</div>
-      <p>給与計算を手作業でやっていてミスが怖い</p>
-    </div>
-    <div class="pain-card">
-      <div class="icon">📄</div>
-      <p>請求書をExcelで一枚一枚作っていて月末が大変</p>
-    </div>
-    <div class="pain-card">
-      <div class="icon">📊</div>
-      <p>売上がいくらか、すぐに確認できない</p>
-    </div>
-    <div class="pain-card">
-      <div class="icon">💻</div>
-      <p>ITツールを使いたいが何から手をつければいいかわからない</p>
-    </div>
-    <div class="pain-card">
-      <div class="icon">🔧</div>
-      <p>以前システムを入れたが定着しなかった</p>
+<!-- ============ 実績・発信（数字で見せる） ============ -->
+<section style="padding-top:48px;padding-bottom:8px">
+  <div class="wrap">
+    <div class="num-band">
+      <div><div class="n">24本+</div><div class="l">警備×AI・運輸×AIの<br>解説リールをSNSに投稿</div></div>
+      <div><div class="n">4本</div><div class="l">実践ノート記事を<br>noteで公開</div></div>
+      <div><div class="n">68歳</div><div class="l">AIを学び始めた年齢<br>「いくつになっても挑戦」</div></div>
+      <div><div class="n">最短1ヶ月</div><div class="l">無料相談から<br>稼働までの目安</div></div>
     </div>
   </div>
 </section>
 
-<!-- 解決策 -->
-<section class="solution" id="solution">
-  <div class="section-label">SOLUTION</div>
-  <h2 class="section-title">4つのフェーズで<span>一気通貫</span>自動化</h2>
-  <p class="section-desc">まずは1フェーズだけでもOK。小さく始めて段階的に広げます</p>
-  <div class="phase-flow">
-    <div class="phase-item">
-      <div class="phase-num">Phase 1</div>
-      <div class="phase-title">紙日報<br>デジタル化</div>
-      <div class="phase-desc">スマホ入力で<br>紙をゼロに</div>
-    </div>
-    <div class="phase-item">
-      <div class="phase-num">Phase 2</div>
-      <div class="phase-title">給与計算<br>自動化</div>
-      <div class="phase-desc">手計算ミスを<br>ゼロに</div>
-    </div>
-    <div class="phase-item">
-      <div class="phase-num">Phase 3</div>
-      <div class="phase-title">請求書<br>自動生成</div>
-      <div class="phase-desc">PDF一括<br>自動出力</div>
-    </div>
-    <div class="phase-item">
-      <div class="phase-num">Phase 4</div>
-      <div class="phase-title">売上集計<br>ダッシュボード</div>
-      <div class="phase-desc">リアルタイムで<br>売上を把握</div>
-    </div>
-  </div>
-  <div class="solution-note">
-    「作って終わり」ではありません。<br>
-    現場に定着するまで月1回訪問・研修・不具合対応で伴走します。
-  </div>
-</section>
-
-<!-- 強み -->
-<section class="strength" id="strength">
-  <div class="section-label">WHY US</div>
-  <h2 class="section-title">選ばれる3つの理由</h2>
-  <p class="section-desc">現場経験者だからこそできる支援があります</p>
-  <div class="strength-grid">
-    <div class="strength-card">
-      <div class="num">01</div>
-      <h3>現場を知っている</h3>
-      <p>運輸会社での運行管理・倉庫管理・営業、警備会社での施設警備を経験。「現場を知らないコンサル」には見えない課題を見抜きます。</p>
-    </div>
-    <div class="strength-card">
-      <div class="num">02</div>
-      <h3>定着まで伴走する</h3>
-      <p>月1回の訪問・研修指導会・不具合対応を継続。スタッフが「これ簡単！」と言えるまでサポートします。</p>
-    </div>
-    <div class="strength-card">
-      <div class="num">03</div>
-      <h3>小さく始められる</h3>
-      <p>まず日報だけでもOK。Phase 1から始めて、慣れたら給与・請求書と広げていけます。予算に合わせた設計をします。</p>
+<!-- ============ PROBLEM ============ -->
+<section id="problem">
+  <div class="wrap">
+    <div class="sec-label">PROBLEM</div>
+    <h2>こんな課題、<span class="hl">抱えていませんか？</span></h2>
+    <p class="sec-lead">運輸・警備会社でよく聞かれるお悩みです。1つでも当てはまれば、AIで軽くできる可能性があります。</p>
+    <div class="grid grid-2">
+      <div class="prob">📋 毎日の日報集計に1〜2時間かかっている</div>
+      <div class="prob">💴 給与計算を手作業でやっていてミスが怖い</div>
+      <div class="prob">📄 請求書をExcelで一枚一枚作っていて月末が大変</div>
+      <div class="prob">📊 売上がいくらか、すぐに確認できない</div>
+      <div class="prob">💻 ITツールを使いたいが何から手をつければいいかわからない</div>
+      <div class="prob">🔧 以前システムを入れたが定着しなかった</div>
     </div>
   </div>
 </section>
 
-<!-- 料金 -->
-<section class="pricing" id="pricing">
-  <div class="section-label">PRICING</div>
-  <h2 class="section-title">料金プラン</h2>
-  <p class="section-desc">ヒアリング後に正式見積もりします。下記は目安です</p>
-
-  <div class="pricing-tab-label">▼ 導入費用（初期一括）</div>
-  <div class="pricing-grid">
-    <div class="pricing-card">
-      <div class="plan-name">スターター</div>
-      <div class="plan-phase">Phase 1のみ｜日報デジタル化</div>
-      <div class="plan-price">小規模（〜30名）<strong>10万円〜</strong></div>
-      <div class="plan-price2">中規模（30〜100名）<strong>15万円〜</strong></div>
-      <ul class="plan-features">
-        <li>日報デジタル化</li>
-        <li>スタッフ操作研修</li>
-        <li>1ヶ月サポート付き</li>
-        <li class="disabled">給与計算自動化</li>
-        <li class="disabled">請求書自動生成</li>
-      </ul>
+<!-- ============ SOLUTION ============ -->
+<section id="solution" class="soft">
+  <div class="wrap">
+    <div class="sec-label">SOLUTION</div>
+    <h2>警備会社向け｜<span class="hl">4ステップ</span>で日報・集計業務を効率化</h2>
+    <p class="sec-lead">警備会社向けに開発・提案中の業務改善モデルです。現場の状況に合わせて、小さな改善から始めます。</p>
+    <div class="steps">
+      <div class="step"><div class="s">STEP 1</div><h3>スマホ入力</h3><p>警備員が現場から日報の内容を入力</p></div>
+      <div class="step"><div class="s">STEP 2</div><h3>AI警備日報作成</h3><p>入力内容をAIが整理し、日報の下書きを作成</p></div>
+      <div class="step"><div class="s">STEP 3</div><h3>勤務時間一覧化</h3><p>勤務時間を自動集計し、管理者が内容を確認</p></div>
+      <div class="step"><div class="s">STEP 4</div><h3>請求データ整理</h3><p>請求書作成に必要なデータを自動整理</p></div>
     </div>
-    <div class="pricing-card featured">
-      <div class="plan-name">スタンダード</div>
-      <div class="plan-phase">Phase 1〜2｜＋給与計算自動化</div>
-      <div class="plan-price">小規模（〜30名）<strong>25万円〜</strong></div>
-      <div class="plan-price2">中規模（30〜100名）<strong>35万円〜</strong></div>
-      <ul class="plan-features">
-        <li>日報デジタル化</li>
-        <li>給与計算自動化</li>
-        <li>スタッフ操作研修</li>
-        <li>2ヶ月サポート付き</li>
-        <li class="disabled">請求書自動生成</li>
-      </ul>
-    </div>
-    <div class="pricing-card">
-      <div class="plan-name">フルパック</div>
-      <div class="plan-phase">Phase 1〜4｜全工程一気通貫</div>
-      <div class="plan-price">小規模（〜30名）<strong>45万円〜</strong></div>
-      <div class="plan-price2">中規模（30〜100名）<strong>65万円〜</strong></div>
-      <ul class="plan-features">
-        <li>日報デジタル化</li>
-        <li>給与計算自動化</li>
-        <li>請求書自動生成</li>
-        <li>売上ダッシュボード</li>
-        <li>3ヶ月サポート付き</li>
-      </ul>
-    </div>
+    <p style="margin-top:22px;font-weight:700;color:var(--navy)">「作って終わり」ではありません。現場に定着するまで月1回訪問・研修・不具合対応で伴走します。</p>
   </div>
+</section>
 
-  <div class="pricing-tab-label">▼ 月額サポート費用（継続）</div>
-  <div class="support-grid">
-    <div class="support-card">
-      <div class="support-name">ライトサポート</div>
-      <div class="support-desc">不具合対応のみ（メール・チャット）</div>
-      <div class="support-price">1万円／月</div>
-    </div>
-    <div class="support-card">
-      <div class="support-name">スタンダードサポート</div>
-      <div class="support-desc">不具合対応＋月1回オンライン相談</div>
-      <div class="support-price">3万円／月</div>
-    </div>
-    <div class="support-card">
-      <div class="support-name">プレミアムサポート</div>
-      <div class="support-desc">不具合対応＋月1回訪問＋研修指導会（年2回）</div>
-      <div class="support-price">5万円／月</div>
+<!-- ============ WHY US ============ -->
+<section>
+  <div class="wrap">
+    <div class="sec-label">WHY US</div>
+    <h2>選ばれる<span class="hl">3つの理由</span></h2>
+    <p class="sec-lead">現場経験者だからこそできる支援があります。</p>
+    <div class="grid grid-3">
+      <div class="card"><h3>01 現場を知っている</h3><p>運輸会社での運行管理・倉庫管理・営業、警備会社での施設警備を経験。「現場を知らないコンサル」には見えない課題を見抜きます。</p></div>
+      <div class="card"><h3>02 定着まで伴走する</h3><p>月1回の訪問・研修指導会・不具合対応を継続。スタッフが「これ簡単！」と言えるまでサポートします。</p></div>
+      <div class="card"><h3>03 小さく始められる</h3><p>まず日報だけでもOK。Phase 1から始めて、慣れたら給与・請求書と広げていけます。予算に合わせた設計をします。</p></div>
     </div>
   </div>
 </section>
 
-<!-- プロフィール -->
-<section class="profile" id="profile">
-  <div class="section-label">PROFILE</div>
-  <h2 class="section-title" style="margin-bottom:48px;">コンサルタント紹介</h2>
-  <div class="profile-inner">
-    <div class="profile-img-box"><img src="profile.jpg" alt="榎木茂"></div>
-    <div>
-      <div class="profile-name">榎木　茂</div>
-      <div class="profile-title">AIビジネスサポート宮崎　代表<br>運輸・警備会社専門　AIエージェントコンサルタント</div>
-      <div class="profile-tags">
-        <span class="profile-tag">元運行管理者</span>
-        <span class="profile-tag">元倉庫管理責任者</span>
-        <span class="profile-tag">元施設警備</span>
-        <span class="profile-tag">宮崎・都城 地元密着</span>
+<!-- ============ SERVICES ============ -->
+<section class="soft">
+  <div class="wrap">
+    <div class="sec-label">SERVICES</div>
+    <h2>私たちが<span class="hl">できること</span></h2>
+    <p class="sec-lead">AIで仕事にゆとりを生み出し、宮崎の中小企業の未来を応援します。</p>
+    <div class="grid grid-3">
+      <div class="card"><h3>💻 ① AI導入・業務改善支援</h3><p>日報作成、データ入力、勤務時間集計、請求データ整理などの業務を見直します。AIやデジタル技術を活用して、毎日の仕事の負担を軽減します。</p></div>
+      <div class="card"><h3>📚 ② AI研修・講習会</h3><p>ChatGPTなどの生成AIを、初心者にもわかりやすく説明します。基本操作から仕事での活用方法まで、実際に体験しながら学べる研修です。</p></div>
+      <div class="card"><h3>🤝 ③ AI活用・経営伴走支援</h3><p>AIを導入して終わりではありません。現場で使い続けられるように支援し、業務改善の定着と、企業の新しい挑戦を応援します。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 発信・実績（新規セクション） ============ -->
+<section id="results">
+  <div class="wrap">
+    <div class="sec-label">MEDIA</div>
+    <h2>毎日、<span class="hl">AI活用を発信</span>しています</h2>
+    <p class="sec-lead">「AI初心者の警備員」として、警備・運輸の現場で本当に使えたAI活用法を、動画と記事で毎日発信しています。どんな支援をする人なのか、まずは発信をご覧ください。</p>
+    <div class="grid grid-3">
+      <div class="card sns-card"><h3>📷 Instagram</h3><p>警備版・運輸版のAI活用リールを毎日投稿中</p><p style="margin-top:10px"><a href="https://www.instagram.com/meganeoyazi95/" target="_blank" rel="noopener">@meganeoyazi95 を見る →</a></p></div>
+      <div class="card sns-card"><h3>𝕏（旧Twitter）</h3><p>リールと日々のAI活用メモを発信中</p><p style="margin-top:10px"><a href="https://x.com/Cb3587Z" target="_blank" rel="noopener">@Cb3587Z を見る →</a></p></div>
+      <div class="card sns-card"><h3>📝 note</h3><p>実践をまとめた記事シリーズ（無料・有料）を公開中</p><p style="margin-top:10px"><a href="https://note.com/dear_fish812" target="_blank" rel="noopener">noteの記事を読む →</a></p></div>
+    </div>
+    <!-- 参加者の声が集まったら、この下に「お客様・参加者の声」カードを追加してください -->
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section id="pricing" class="soft">
+  <div class="wrap">
+    <div class="sec-label">PRICING</div>
+    <h2>料金プラン</h2>
+    <p class="sec-lead">表示価格はすべて税込です。ヒアリング後、契約申込み前に正式な税込金額をお見積もりします。</p>
+    <div class="grid grid-3">
+      <div class="price-card">
+        <h3>スターター</h3>
+        <p>Phase 1のみ｜日報デジタル化</p>
+        <div class="amt">10万円〜<small style="font-size:13px">（小規模 〜30名）</small></div>
+        <p>中規模（30〜100名）15万円〜</p>
+        <ul>
+          <li>日報デジタル化</li>
+          <li>スタッフ操作研修</li>
+          <li>1ヶ月サポート付き</li>
+          <li class="off">給与計算自動化</li>
+          <li class="off">請求書自動生成</li>
+        </ul>
       </div>
-      <p class="profile-text">
-        運輸会社での運行管理・倉庫管理・営業、警備会社での施設警備、接客業など現場の最前線を長年経験してきました。<br><br>
-        「なぜこんなに手作業が多いのか」「これ絶対自動化できる」——そう思い続けて行動に移したのが今の仕事です。<br><br>
-        <strong>現場を知らないコンサルには見えない課題を見抜き、日報→給与計算→請求書→売上集計を一気通貫で自動化する。</strong><br><br>
-        作って終わりではなく、現場に定着するまで伴走するのが私のスタイルです。<br>
-        宮崎・都城を拠点に、地元の運輸・警備会社の「手作業」をゼロにすることを使命としています。
-      </p>
+      <div class="price-card pop">
+        <h3>スタンダード</h3>
+        <p>Phase 1〜2｜＋給与計算自動化</p>
+        <div class="amt">25万円〜<small style="font-size:13px">（小規模 〜30名）</small></div>
+        <p>中規模（30〜100名）35万円〜</p>
+        <ul>
+          <li>日報デジタル化</li>
+          <li>給与計算自動化</li>
+          <li>スタッフ操作研修</li>
+          <li>2ヶ月サポート付き</li>
+          <li class="off">請求書自動生成</li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <h3>フルパック</h3>
+        <p>Phase 1〜4｜全工程一気通貫</p>
+        <div class="amt">45万円〜<small style="font-size:13px">（小規模 〜30名）</small></div>
+        <p>中規模（30〜100名）65万円〜</p>
+        <ul>
+          <li>日報デジタル化</li>
+          <li>給与計算自動化</li>
+          <li>請求書自動生成</li>
+          <li>売上ダッシュボード</li>
+          <li>3ヶ月サポート付き</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card" style="margin-top:20px">
+      <h3>月額サポート｜AI業務改善・伴走サポート：月額30,000円（税込）</h3>
+      <p>AIを導入して終わりにしない。使い続けられるまで、一緒に。</p>
+      <p>✓ 月1回のオンライン相談（60分） ✓ メールでの相談対応 ✓ 毎月の業務改善アドバイス ✓ AI活用方法のご提案 ✓ 基本的な操作サポート</p>
+      <p class="price-note">※現地訪問・システムの追加開発・外部ツール利用料は別途お見積もり。</p>
+    </div>
+    <div style="text-align:center;margin-top:26px">
+      <a class="btn btn-main" href="#contact">まずは無料相談で話を聞く</a>
     </div>
   </div>
 </section>
 
-<!-- 導入フロー -->
-<section class="flow" id="flow">
-  <div class="section-label">FLOW</div>
-  <h2 class="section-title">導入の流れ</h2>
-  <p class="section-desc">相談から稼働まで最短1ヶ月</p>
-  <div class="flow-steps">
-    <div class="flow-step">
-      <div class="flow-num">1</div>
-      <div class="flow-title">無料相談（30分）</div>
-      <div class="flow-desc">現状と悩みをお聞きします。費用ゼロ</div>
-    </div>
-    <div class="flow-step">
-      <div class="flow-num">2</div>
-      <div class="flow-title">業務ヒアリング</div>
-      <div class="flow-desc">業務フローを整理し自動化できる箇所を特定</div>
-    </div>
-    <div class="flow-step">
-      <div class="flow-num">3</div>
-      <div class="flow-title">設計・お見積もり</div>
-      <div class="flow-desc">自動化設計書と費用見積もりをご提示</div>
-    </div>
-    <div class="flow-step">
-      <div class="flow-num">4</div>
-      <div class="flow-title">構築・テスト</div>
-      <div class="flow-desc">AIエージェントを構築・動作確認</div>
-    </div>
-    <div class="flow-step">
-      <div class="flow-num">5</div>
-      <div class="flow-title">研修・稼働</div>
-      <div class="flow-desc">現場スタッフへの操作説明・本番稼働</div>
-    </div>
-    <div class="flow-step">
-      <div class="flow-num">6</div>
-      <div class="flow-title">定着サポート</div>
-      <div class="flow-desc">月次訪問・改善・フォローアップ継続</div>
+<!-- ============ PROFILE & STORY（要約して後半へ） ============ -->
+<section>
+  <div class="wrap">
+    <div class="sec-label">PROFILE</div>
+    <h2>コンサルタント紹介</h2>
+    <div class="profile">
+      <img src="profile.jpg" alt="榎木 茂">
+      <div>
+        <h3 style="color:var(--navy);font-size:22px">榎木 茂</h3>
+        <p style="font-weight:700">AIビジネスサポート宮崎 代表／生成AI研修講師・AIエージェントコンサルタント</p>
+        <p class="tags" style="margin:10px 0"><span>元運行管理者</span><span>元倉庫管理責任者</span><span>元施設警備</span><span>宮崎・都城 地元密着</span></p>
+        <p>運輸会社での運行管理・倉庫管理・営業、警備会社での施設警備など、現場の最前線を長年経験してきました。「なぜこんなに手作業が多いのか」「これ絶対自動化できる」——そう思い続けて行動に移したのが今の仕事です。</p>
+        <p style="margin-top:10px"><strong>現場を知らないコンサルには見えない課題を見抜き、日報→給与計算→請求書→売上集計を一気通貫で自動化する。</strong>作って終わりではなく、現場に定着するまで伴走するのが私のスタイルです。</p>
+        <p style="margin-top:14px;color:var(--navy);font-weight:700">— 68歳からの挑戦。AIで宮崎の未来を変えたい。</p>
+        <p>私がAIを学び始めたのは68歳のとき。大きな病を経験し、「今日、生きていること」は当たり前ではないと実感したからこそ、「もう歳だから」と諦めてほしくない。私が届けたいのはAIそのものではなく、仕事のゆとりと、未来への希望です。一社の変化を、宮崎の未来へ。</p>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- CTA -->
-<section class="cta" id="cta">
-  <h2>まずは無料相談（30分）から</h2>
-  <p>「うちに使えるか？」「何から手をつければいい？」<br>そんな段階からお気軽にご連絡ください。</p>
-  <div class="cta-contact">
-    <div class="cta-item">
-      <span class="label">電話</span>
-      <span class="value">080-4039-1726</span>
-    </div>
-    <div class="cta-item">
-      <span class="label">メール</span>
-      <span class="value">exel1726e@yahoo.co.jp</span>
-    </div>
-    <div class="cta-item">
-      <span class="label">所在地</span>
-      <span class="value">宮崎県都城市高城町</span>
+<!-- ============ FLOW ============ -->
+<section class="soft">
+  <div class="wrap">
+    <div class="sec-label">FLOW</div>
+    <h2>導入の流れ</h2>
+    <p class="sec-lead">相談から稼働まで最短1ヶ月。</p>
+    <div class="flow">
+      <div class="f"><span class="n">1</span><h3>無料相談（30分）</h3><p>現状と悩みをお聞きします。費用ゼロ</p></div>
+      <div class="f"><span class="n">2</span><h3>業務ヒアリング</h3><p>業務フローを整理し自動化できる箇所を特定</p></div>
+      <div class="f"><span class="n">3</span><h3>設計・お見積もり</h3><p>自動化設計書と費用見積もりをご提示</p></div>
+      <div class="f"><span class="n">4</span><h3>構築・テスト</h3><p>AIエージェントを構築・動作確認</p></div>
+      <div class="f"><span class="n">5</span><h3>研修・稼働</h3><p>現場スタッフへの操作説明・本番稼働</p></div>
+      <div class="f"><span class="n">6</span><h3>定着サポート</h3><p>月次訪問・改善・フォローアップ継続</p></div>
     </div>
   </div>
-  <a href="mailto:exel1726e@yahoo.co.jp" class="btn-primary" style="display:inline-block;">メールで相談する（無料）</a>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-label">FAQ</div>
+    <h2>よくあるご質問</h2>
+    <p class="sec-lead"></p>
+    <details><summary>相談は本当に無料ですか？</summary><p>はい、最初の30分の無料相談は費用がかかりません。無理にAI導入をおすすめすることはなく、御社の状況に合わせて一緒に考えます。</p></details>
+    <details><summary>費用はいくらからですか？</summary><p>導入費用（初期一括）は、日報デジタル化のスターターで10万円〜（30名程度まで）、日報から売上集計まで一気通貫のフルパックで45万円〜（30名程度まで）です。表示はすべて税込で、従業員数やご要望を伺ったうえで、契約申込み前に正式な税込金額を見積書または電子メールでお知らせします。</p></details>
+    <details><summary>導入後の月額サポートでは何をしてもらえますか？</summary><p>AI業務改善・伴走サポート（月額30,000円・税込）では、月1回のオンライン相談（60分）、メールでの相談対応、毎月の業務改善アドバイス、AI活用方法のご提案、基本的な操作サポートを行います。現地訪問・システムの追加開発・外部ツール利用料は別途お見積もりです。</p></details>
+    <details><summary>相談から稼働まで、どれくらいかかりますか？</summary><p>無料相談から稼働まで最短1か月が目安です。無料相談、業務ヒアリング、設計・お見積もり、構築・テスト、研修・稼働、定着サポートの順に進めます。</p></details>
+    <details><summary>ITやAIに詳しくなくても大丈夫ですか？</summary><p>大丈夫です。導入時に現場スタッフの方への操作説明（研修）を行い、稼働後もサポートでフォローします。専門用語を使わず、わかりやすくご説明します。</p></details>
+    <details><summary>どんな業種・規模の会社が対象ですか？</summary><p>宮崎県の中小企業を対象に、警備会社・運輸会社の日報作成、勤務時間集計、給与計算、請求書作成、売上集計の自動化を中心に支援しています。料金は30名程度までの小規模と、30〜100名程度の中規模に分けています。上記以外の業種や業務も、まずはお気軽にご相談ください。</p></details>
+    <details><summary>対応エリアはどこですか？</summary><p>宮崎県内（都城市・宮崎市など）を対象としています。ご相談はオンラインでも承ります。現地訪問が必要な場合は、別途お見積もりとなります。</p></details>
+    <details><summary>相談の申し込み方法を教えてください。</summary><p>このページ下部の無料相談フォーム、またはメール（exel1726e@gmail.com）からご連絡ください。内容を確認のうえ、折り返しご連絡します。</p></details>
+    <details><summary>社内の情報やデータはどう扱われますか？</summary><p>お預かりした情報は、プライバシーポリシーに基づいて取り扱います。マイナンバー、口座の暗証情報、パスワード、健康情報などの機微な情報は、メール等で送信しないようお願いしています。</p></details>
+  </div>
+</section>
+
+
+<!-- ============ INSTAGRAM DAIGO ============ -->
+<section id="instagram-daiko" style="padding-top:8px">
+  <div class="wrap">
+    <div class="contact-box">
+      <h2>新サービス：Instagram運用代行</h2>
+      <p>警備・運輸の現場を知る現役警備員が、貴社のInstagram運用をお手伝いします。「採用したいけどSNSが分からない」「投稿が続かない」そんな会社様へ。投稿作成からコメント対応まで、月3万円から。</p>
+      <a class="btn btn-main" href="instagram-daiko.html" style="font-size:18px;padding:16px 36px">Instagram運用代行の詳細を見る</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" style="padding-top:8px">
+  <div class="wrap">
+    <div class="contact-box">
+      <h2>AIで何ができるか、一緒に考えてみませんか？</h2>
+      <p>AIに興味はあるけれど、何から始めればよいかわからない。日報や集計など、毎日の事務作業をもっとラクにしたい。そんなお悩みを、まずは30分の無料相談でお聞かせください。無理にAI導入をおすすめすることはありません。</p>
+      <a class="btn btn-main" href="https://docs.google.com/forms/d/e/1FAIpQLSfRiRUGupBVNT2l_l81sWbxKR5dL3vX2IPzNoGoJT87zrRN-A/viewform" target="_blank" rel="noopener" style="font-size:18px;padding:16px 36px">無料相談フォームを開く</a>
+      <p style="margin-top:18px;font-size:14px">フォームが開けない場合はメールでご連絡ください：<a href="mailto:exel1726e@gmail.com" style="color:var(--yellow);font-weight:700">exel1726e@gmail.com</a></p>
+    </div>
+  </div>
 </section>
 
 <footer>
-  <p>© 2026 AIビジネスサポート宮崎　榎木茂｜運輸・警備会社専門 AIエージェントコンサルタント</p>
+  <div class="wrap">
+    <p style="font-weight:700;color:var(--navy)">AIビジネスサポート宮崎</p>
+    <p>AIで仕事にゆとりを。人に笑顔を、宮崎に希望を。</p>
+    <p style="margin-top:8px">© AIビジネスサポート宮崎</p>
+  </div>
 </footer>
+
+<!-- スマホ用 固定CTAバー -->
+<div class="fixed-cta">
+  <a class="btn btn-main" href="#contact">30分無料相談</a>
+  <a class="btn btn-sub" href="mailto:exel1726e@gmail.com">メールで相談</a>
+</div>
 
 </body>
 </html>
